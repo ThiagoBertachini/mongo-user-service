@@ -8,3 +8,20 @@ logging:
     com.example: DEBUG
   pattern:
     console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# Configuração do Resilience4j Circuit Breaker para o cliente Feign noteClient
+# Nome do Circuit Breaker associado ao Feign Client noteClient
+resilience4j.circuitbreaker.instances.userDetailClient:
+  registerHealthIndicator: true
+  # Número de chamadas que serão monitoradas para calcular a taxa de falhas
+  slidingWindowSize: 10
+  # Número mínimo de chamadas para considerar a abertura do Circuit Breaker
+  minimumNumberOfCalls: 5
+  # Taxa de falhas (% de chamadas que devem falhar) para abrir o Circuit Breaker
+  failureRateThreshold: 50
+  # Número de chamadas permitidas em estado half-open (circuito meio-aberto)
+  permittedNumberOfCallsInHalfOpenState: 3
+  # Tempo em milissegundos que o Circuit Breaker permanecerá aberto antes de tentar fechar
+  waitDurationInOpenState: 10000
+  # Buffer de eventos para consumo
+  eventConsumerBufferSize: 10

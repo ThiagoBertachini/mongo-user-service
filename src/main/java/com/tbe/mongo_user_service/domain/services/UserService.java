@@ -1,5 +1,7 @@
 package com.tbe.mongo_user_service.domain.services;
 
+import com.tbe.mongo_user_service.api.client.UserDetailClient;
+import com.tbe.mongo_user_service.api.client.UserDetailService;
 import com.tbe.mongo_user_service.api.controller.model.UserInput;
 import com.tbe.mongo_user_service.api.controller.model.UserOutput;
 import com.tbe.mongo_user_service.domain.models.User;
@@ -22,6 +24,7 @@ public class UserService {
 
     private final UserRepository userRepository;
     private final RabbitTemplate rabbitTemplate;
+    private final UserDetailService userDetailService;
 
     private static final String EXCHANGE = "user.exchange";
     private static final String ROUTING_KEY = "user.created";
@@ -37,6 +40,8 @@ public class UserService {
                 .email(userInput.email())
                 .createdAt(LocalDate.now())
                 .build();
+
+        userDetailService.userDetail(user.getId());
 
         User savedUser = userRepository.save(user);
 
